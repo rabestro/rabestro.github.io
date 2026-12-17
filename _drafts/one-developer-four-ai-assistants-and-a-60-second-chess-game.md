@@ -1,0 +1,170 @@
+---
+layout: post
+title: "One Developer, Four AI Assistants, and a 60-Second Chess Game"
+categories: [Dice Chess, Development]
+tags: [dice-chess, gamedev, testing, jetbrains, junie, typescript, code-review]
+mermaid: true
+description: "A knight can move four ways. Would the tests written by a local AI notice if my chess engine returned the same move four times?"
+---
+
+I asked JetBrains Junie to write three tests. Then I tried to fool them.
+
+I took a position with four ways to capture the king, kept the first solution and returned four copies of it. The length of the array was right. Every move was legal. Every line ended with a captured king.
+
+Would the tests pass?
+
+I was building a game with four AI assistants. Junie wrote those tests, Codex worked on the game and reviewed changes, CodeRabbit looked for mistakes, and PR Lens drew diagrams of the changes. I wanted to know which parts of their work I could check for myself.
+
+## A minute at the booth
+
+In [an earlier article](https://jc.id.lv/posts/king-capture-probability-in-8-microseconds/) I was trying to calculate the probability of capturing a king before rolling the dice. For the [Cloud9 × JetBrains hackathon](https://cloud9.devpost.com/), I wanted to see how quickly a human could find the capture *after* the roll.
+
+That became [Dice Chess Blitz](https://fortemate.github.io/dicechess-blitz/). Imagine walking up to a screen at a gaming event. You get a position, three dice and a minute on the clock. Each die lets you move a piece of the indicated type once. You choose the order. Capture the black king and the next position appears immediately. The clock keeps running.
+
+My first idea was to count kings. Then I played a position where I could take the king in one move or spend two moves getting there. Why should both be worth the same?
+
+I settled on three points for a shortest capture, minus one for each extra move, with a minimum of one point. If a puzzle needs all three dice, solving it in three moves earns the full three points.
+
+That little scoring rule gave me two questions. How short is the shortest solution? And how do I know I found all the equally good ones?
+
+## A puzzle I could check on paper
+
+Here is the position I used for the tests. White has a rook on a1, a knight on a4 and a king on c1. The black king is on a8. The dice show rook, knight and pawn.
+
+![The knight on a4 blocks the rook on a1. Its destinations b2, b6, c3 and c5 all clear the way to the black king on a8.](/assets/img/blitz-four-knight-moves.svg)
+
+The rook would have a very easy job if my own knight would kindly get out of the way.
+
+From a4 the knight can go to **b2, b6, c3 or c5**. Pick any of them. The rook takes the king on a8. The pawn die goes unused. There isn't a single white pawn on the board.
+
+Now move the black king to e8. Could the rook go via e1? Look at the white king on c1. It blocks that route. We need the rook twice, once to reach a8 and once to travel along the eighth rank. Swap the pawn die for a second rook die and the four solutions come back.
+
+| Black king | Dice | Winning lines | Moves per win |
+| :--- | :--- | ---: | ---: |
+| a8 | Rook, knight, pawn | 4 | 2 |
+| e8 | Rook, knight, pawn | 0 | — |
+| e8 | Rook, knight, rook | 4 | 3 |
+
+I like this example because I can work out every expected move without running a single line of the engine.
+
+## What I gave Junie
+
+I ran JetBrains Junie CLI with a local Qwen model on my Mac mini. I gave it the positions and the expected moves. Its job was to write Node tests for `winningLines`, a function that returns an array of move sequences. The order of the solutions could change. The order of the moves *inside* a solution mattered.
+
+In another session, Codex implemented the [TypeScript adapter](https://github.com/fortemate/dicechess-blitz/blob/17a1c8f8d804eb5e86507c8124fc276c1fc2116f/src/rules.ts) around our existing [Dice Chess engine](https://github.com/fortemate/dicechess-engine). That split let me specify the examples once and work on the implementation while Junie translated them into executable checks.
+
+Here is the heart of [Junie's first test](https://github.com/fortemate/dicechess-blitz/blob/17a1c8f8d804eb5e86507c8124fc276c1fc2116f/tests/paths.test.ts#L5-L15).
+
+```typescript
+const expected = [
+  ['a4b2', 'a1a8'],
+  ['a4b6', 'a1a8'],
+  ['a4c3', 'a1a8'],
+  ['a4c5', 'a1a8'],
+]
+const normalize = (lines: string[][]) => lines.map((p) => p.join(',')).sort()
+assert.deepEqual(normalize(result), normalize(expected))
+```
+
+The interesting detail is where the sort happens. Each line becomes a single string **before** sorting. Reversing the list of solutions is harmless. Reversing the moves in a solution would have the rook trying to jump over its own knight.
+
+### Trying to fool the tests
+
+I ran the three tests against the real engine, changing only the value returned to the tests. I left the game code alone. Here are the results with Node.js 26.
+
+| What the tests received | Passed | Failed |
+| :--- | ---: | ---: |
+| All the original lines | 3 | 0 |
+| Only the first line, if any | 1 | 2 |
+| The first line repeated to preserve the count | 1 | 2 |
+| All the lines in reverse list order | 3 | 0 |
+
+The same test survived both deliberate faults. Can you see which one?
+
+It was the position with **zero** solutions. Take the first element of an empty array with `slice(0, 1)` or map over it and you still have an empty array. That test asks an entirely different question. Can the engine invent a capture when it has only one rook die?
+
+To repeat the experiment, [check out the game](https://github.com/fortemate/dicechess-blitz/tree/17a1c8f8d804eb5e86507c8124fc276c1fc2116f), run `npm ci` and replace the import of `winningLines` in `tests/paths.test.ts` with this wrapper.
+
+```typescript
+import { winningLines as solve } from '../src/rules.ts'
+
+function winningLines(dfen: string) {
+  const paths = solve(dfen)
+  return paths.map(() => paths[0])
+}
+```
+
+Run `node --test tests/paths.test.ts`. Try `return paths.slice(0, 1)` and `return paths.reverse()` in turn. This is a small manual mutation test. The last change is a control. A test that failed on it would be enforcing an ordering I never promised.
+
+### Why keep two searches?
+
+During a game I only need the minimum number of moves. The black king stays put throughout White's turn, so `shortestCapture` searches the legal move tree one level at a time and stops at the first move that lands on the king's square.
+
+In the test suite I can afford to enumerate every winning line and take the minimum length. [One test does this for every puzzle](https://github.com/fortemate/dicechess-blitz/blob/17a1c8f8d804eb5e86507c8124fc276c1fc2116f/tests/game.test.ts#L7-L19).
+
+```mermaid
+flowchart TD
+    T["Legal turn tree"] --> B["Breadth-first search"]
+    T --> D["Enumerate winning lines"]
+    B --> F["First capture depth"]
+    D --> M["Minimum line length"]
+    F --> E{"Equal?"}
+    M --> E
+    E -->|Yes| P["Puzzle passes this check"]
+    E -->|No| X["Report the position"]
+```
+
+Both searches depend on the same legal turn tree. If the engine leaves out a branch, they can agree and still be wrong. That is why I want to keep those four knight moves written down by hand.
+
+## How to lose a score in three characters
+
+For Booth Mode I added a daily leaderboard and a second window for spectators. A player enters a nickname, plays for a minute and expects to see the result on the big screen.
+
+[CodeRabbit found a way to lose that score](https://github.com/fortemate/dicechess-blitz/pull/8#discussion_r4968565904) with three characters. Here is a reduced version of the original nickname filter.
+
+```javascript
+const clean = s => s.normalize('NFKC').replaceAll(/[^\p{L}\p{M}\p{N} _-]/gu, '')
+
+const once = clean('A<\u030A')
+const twice = clean(once)
+
+console.log(once, twice)                // Å Å
+console.log(once.length, twice.length)  // 2 1
+console.log(once === twice)             // false
+```
+
+The third character is a combining ring above. On the first pass, the less-than sign keeps the ring apart from the A during normalization. The filter then removes the sign. On the second pass the A and the ring are neighbours, and normalization combines them into a single character.
+
+The game cleaned the name on entry. The leaderboard checked that the name was already clean before accepting the score. It quite reasonably expected `clean(clean(s)) === clean(s)`. The filter had broken that promise.
+
+[The fix](https://github.com/fortemate/dicechess-blitz/commit/8c4a0eb3985a85822241872cec0d3327eb43824f) was one extra normalization after filtering. The regression test submits a score under the cleaned name, then a lower score under `å`, and checks that the board keeps a single entry with the better score.
+
+CodeRabbit also [spotted a midnight problem](https://github.com/fortemate/dicechess-blitz/pull/8#discussion_r4968565882). A browser test playing two rounds could cross midnight and lose yesterday's first score. In that case the leaderboard was doing exactly what I had asked. I set the test clock to local noon and kept a separate test for the change of day.
+
+## What a diagram can tell me
+
+My fourth assistant, PR Lens, [drew the architecture and data flow for Booth Mode](https://github.com/fortemate/dicechess-blitz/pull/8#issuecomment-7819676806). I had a very specific question for that diagram. With a game running on one screen and a countdown visible on another, how many clocks are ticking?
+
+[The spectator window](https://github.com/fortemate/dicechess-blitz/blob/17a1c8f8d804eb5e86507c8124fc276c1fc2116f/src/spectator.ts) is a second view. The game window owns the clock and writes the scores. Close the spectator window and the player can finish the round.
+
+I'm still evaluating PR Lens. Its review covers the revision that already includes the nickname fix. Comparing its findings with CodeRabbit's earlier review would mean comparing two different versions of the code.
+
+## A green build and a missing label
+
+Codex also reviewed pull requests. In [one of them](https://github.com/fortemate/dicechess-blitz/pull/10#discussion_r4968752620) it caught a mistake in the automation around the game.
+
+I had moved PR labeling to a workflow triggered by the start of CI. I looked up the correct pull request number and passed it to GitHub's labeler. The build passed. The labeler could now find the changed files. What about the branch name?
+
+The [version we used](https://github.com/actions/labeler/blob/bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13/src/branch.ts#L28-L38) read the branch from the pull request event payload. A workflow run has a different payload. Passing the PR number didn't put the missing field back.
+
+After [fixing the workflow](https://github.com/fortemate/dicechess-blitz/commit/6e13b298943f20f54244f9751f3ac9dc3d6402e2), I opened [a PR that changed only the README](https://github.com/fortemate/dicechess-blitz/pull/11) on a branch called `ci/document-pr-labels`. GitHub Actions added `documentation` for the file and `ci-cd` for the branch. If I had edited a workflow file instead, I could have got `ci-cd` for the wrong reason and missed the bug again.
+
+## Who supplied the answer?
+
+When I [wrote about a Forth interpreter](https://jc.id.lv/posts/all-tests-green-still-wrong/), all 46 tests passed. A mentor supplied the tiny program that exposed my mistake.
+
+With Blitz, I keep coming back to the same question. Where did the expected answer come from?
+
+For the knight, I could count the squares on the board. For the nickname, CodeRabbit supplied an input I would never have thought to type. For the labeler, the trick was choosing a file that couldn't earn the branch label on its own.
+
+Junie could write the tests while Codex worked on the adapter because the four squares were already on paper. If I had asked the engine for the expected moves as well, I could have lost three perfectly good solutions and still had a green build.

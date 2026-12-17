@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-labelledby="title description">
+  <title id="title">Four ways to clear the a-file</title>
+  <desc id="description">White rook a1, knight a4 and king c1. Black king a8. Moving the knight to b2, b6, c3 or c5 opens the rook's path to the king.</desc>
+  <defs>
+    <pattern id="board" x="48" y="24" width="132" height="132" patternUnits="userSpaceOnUse">
+      <rect width="132" height="132" fill="#c8d8e6"/>
+      <path d="M66 0h66v66H66z M0 66h66v66H0z" fill="#839eb7"/>
+    </pattern>
+    <g id="king" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 -25v14 M-6 -20h12" stroke-width="4"/>
+      <path d="M-15 12Q-28 -5 -18 -10Q-9 -14 -3 -4L0 -12L3 -4Q9 -14 18 -10Q28 -5 15 12Z"/>
+      <path d="M-16 12Q0 8 16 12L19 21Q0 18 -19 21Z"/>
+    </g>
+    <g id="target">
+      <circle r="23" fill="#034841" stroke="#77f6cd" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="600" height="600" rx="18" fill="#112239"/>
+  <rect x="48" y="24" width="528" height="528" rx="5" fill="url(#board)"/>
+  <g fill="#e1edfc" font-family="system-ui, sans-serif" font-size="21" font-weight="600" text-anchor="middle">
+    <text x="24" y="64">8</text><text x="24" y="130">7</text>
+    <text x="24" y="196">6</text><text x="24" y="262">5</text>
+    <text x="24" y="328">4</text><text x="24" y="394">3</text>
+    <text x="24" y="460">2</text><text x="24" y="526">1</text>
+    <text x="81" y="582">a</text><text x="147" y="582">b</text>
+    <text x="213" y="582">c</text><text x="279" y="582">d</text>
+    <text x="345" y="582">e</text><text x="411" y="582">f</text>
+    <text x="477" y="582">g</text><text x="543" y="582">h</text>
+  </g>
+  <!-- The rook's path is blocked until the knight leaves a4. -->
+  <path d="M81 487V93" stroke="#9d3e09" stroke-width="6" stroke-dasharray="11 8"/>
+  <path d="M81 87L69 106H93Z" fill="#9d3e09"/>
+  <rect x="48" y="288" width="66" height="66" fill="#ffca64"/>
+  <use href="#king" x="81" y="57" fill="#172337" stroke="#172337"/>
+  <path d="M66 69Q81 65 96 69" stroke="#cad9ea" fill="none" stroke-width="2.8"/>
+  <g stroke="#142438" fill="#fffdf5" stroke-linejoin="round" stroke-width="3.3">
+    <use href="#king" x="213" y="519"/>
+    <g transform="translate(81 519)">
+      <path d="M-20 -21h9v7h7v-7h8v7h7v-7h9v14l-7 6v12l7 5v6h-40v-6l7-5V-1l-7-6Z"/>
+      <path d="M-13 -2h26 M-13 11h26 M-20 16h40"/>
+    </g>
+    <g transform="translate(81 321)">
+      <path d="M-17 16Q-15 6 -4 1L0 -6L-14 3L-22 -2L-10 -16L-10 -24L-1 -19Q19 -20 19 16Z"/>
+      <path d="M-17 16H19L21 22H-20Z"/>
+      <circle cx="-8" cy="-10" r="2.3" fill="#142438" stroke="none"/>
+    </g>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="21" fill="white" font-weight="700" text-anchor="middle">
+    <use href="#target" x="147" y="189"/><text x="147" y="196">b6</text>
+    <use href="#target" x="213" y="255"/><text x="213" y="262">c5</text>
+    <use href="#target" x="213" y="387"/><text x="213" y="394">c3</text>
+    <use href="#target" x="147" y="453"/><text x="147" y="460">b2</text>
+  </g>
+</svg>
