@@ -116,6 +116,30 @@ flowchart TD
 
 Both searches depend on the same legal turn tree. If the engine leaves out a branch, they can agree and still be wrong. That is why I want to keep those four knight moves written down by hand.
 
+## How many knights does it take to overflow the stack?
+
+For my next knight puzzle, [CodeRabbit gave me 31 white knights](https://github.com/fortemate/dicechess-blitz/pull/29#discussion_r4984532564).
+
+I was expanding the puzzle collection. My offline analyser reads one position per line and writes one JSON record for each. Junie Local wrote the helper that works out which pieces move, and in what order, in the shortest solutions. All 44 tests passed.
+
+CodeRabbit put the black king on d5 and rolled three knights. No game could possibly have produced that board, but the analyser accepted it. The engine found 167,939 ways to take the king. Then Node.js reported `RangeError: Maximum call stack size exceeded`.
+
+How do you run out of stack searching a tree only three moves deep?
+
+Here is [the line that failed](https://github.com/fortemate/dicechess-blitz/blob/68d6b2638da05e632b6ec5e7af3b5c10a10ff457/scripts/motifs.ts#L15).
+
+```typescript
+const minLen = Math.min(...lines.map((l) => l.length))
+```
+
+The search had already finished. Those three dots passed 167,939 arguments to a single function call. And I could have saved myself the trouble. The search had returned the minimum along with the count.
+
+I asked Codex to [turn the example into a regression test](https://github.com/fortemate/dicechess-blitz/blob/ef62e1eb482d246694e58bd1de8bb6a3ab66503d/tests/candidate.test.ts#L84-L99). The test feeds the command-line tool a trivial position, the 31 knights, then the same trivial position again. On both Node.js 24 and 26, the original code printed the first record and crashed. Once the helper [used the minimum we already had](https://github.com/fortemate/dicechess-blitz/commit/ef62e1eb482d246694e58bd1de8bb6a3ab66503d), all three records came back.
+
+I can still check the shortest solutions on paper. Put a finger on d5 and count the squares a knight could reach from there. All eight hold white knights. Each can take the king in one move.
+
+The line I care most about in this test is the third one. If I'd tested the knights alone, I'd know whether the analyser could handle that ridiculous board. The third line tells me whether I get the rest of my puzzle collection back.
+
 ## How to lose a score in three characters
 
 For Booth Mode I added a daily leaderboard and a second window for spectators. A player enters a nickname, plays for a minute and expects to see the result on the big screen.
