@@ -19,7 +19,7 @@ I was building a game with four AI assistants. Junie wrote those tests, Codex wo
 
 In [an earlier article](https://jc.id.lv/posts/king-capture-probability-in-8-microseconds/) I was trying to calculate the probability of capturing a king before rolling the dice. For the [Cloud9 × JetBrains hackathon](https://cloud9.devpost.com/), I wanted to see how quickly a human could find the capture *after* the roll.
 
-That became [Dice Chess Blitz](https://fortemate.github.io/dicechess-blitz/). Imagine walking up to a screen at a gaming event. You get a position, three dice and a minute on the clock. Each die lets you move a piece of the indicated type once. You choose the order. Capture the black king and the next position appears immediately. The clock keeps running.
+That became [Dice Chess Blitz](https://blitz.fortemate.com/). Imagine walking up to a screen at a gaming event. You get a position, three dice and a minute on the clock. Each die lets you move a piece of the indicated type once. You choose the order. Capture the black king and the next position appears immediately. The clock keeps running.
 
 My first idea was to count kings. Then I played a position where I could take the king in one move or spend two moves getting there. Why should both be worth the same?
 
@@ -148,6 +148,36 @@ My fourth assistant, PR Lens, [drew the architecture and data flow for Booth Mod
 [The spectator window](https://github.com/fortemate/dicechess-blitz/blob/17a1c8f8d804eb5e86507c8124fc276c1fc2116f/src/spectator.ts) is a second view. The game window owns the clock and writes the scores. Close the spectator window and the player can finish the round.
 
 I'm still evaluating PR Lens. Its review covers the revision that already includes the nickname fix. Comparing its findings with CodeRabbit's earlier review would mean comparing two different versions of the code.
+
+### Two buttons, one score
+
+When I added the [global leaderboard](https://github.com/fortemate/dicechess-blitz/pull/20), PR Lens [drew the data flow again](https://github.com/fortemate/dicechess-blitz/pull/20#issuecomment-7840526943). This time I had a question about two buttons. If I send a friend a link to my best round, will everyone else see me on the leaderboard?
+
+The server already knows the score. It picked the seed, replayed my moves and counted the points. Both buttons refer to that same round. The interesting part of the diagram is the fork after verification.
+
+Here is my shorter version of the flow, following [one test against a fresh local database](https://github.com/fortemate/dicechess-blitz/blob/94f18dd130910bb33c8484d17270e40cc5383b03/worker-tests/leaderboard.test.mjs#L53-L73).
+
+```mermaid
+sequenceDiagram
+    participant T as Test
+    participant W as Game server
+    T->>W: Finish a one-move capture
+    W-->>T: 3 points
+    T->>W: Create a share link
+    W-->>T: Link ID
+    T->>W: Read the all-time board
+    W-->>T: Empty
+    T->>W: Post with the link ID
+    W-->>T: Rejected
+    T->>W: Post with the run ID
+    W-->>T: First place, 3 points
+```
+
+My favourite line in that test is `assert.deepEqual((await list()).all, [])`. See the empty parentheses in `list()`? The test reads the board as a stranger, without my credentials. By then I have a perfectly good link to send my friend. The public board is still empty.
+
+The next check is even more specific. The test keeps the player's valid credentials and swaps the run ID for the link ID. The server rejects the request. With the original run ID and a nickname, those same three points take first place. Admittedly, the competition is rather thin.
+
+PR Lens showed me where the two paths diverged. That empty array told me what a stranger could see.
 
 ## A green build and a missing label
 
