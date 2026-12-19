@@ -165,6 +165,29 @@ The game cleaned the name on entry. The leaderboard checked that the name was al
 
 CodeRabbit also [spotted a midnight problem](https://github.com/fortemate/dicechess-blitz/pull/8#discussion_r4968565882). A browser test playing two rounds could cross midnight and lose yesterday's first score. In that case the leaderboard was doing exactly what I had asked. I set the test clock to local noon and kept a separate test for the change of day.
 
+## What happens to player 51?
+
+Everyone gets the same puzzles in the Daily Challenge and one attempt per day. When a new player opens the preview, the server creates a temporary profile and deletes up to 50 expired ones. It has to keep any profile that still has a regular game attached.
+
+[CodeRabbit asked what would happen](https://github.com/fortemate/dicechess-blitz/pull/34#discussion_r4986693248) if all 50 profiles my query picked had games attached. It would spare all 50. On the next visit it could pick exactly the same 50 again. Player 51 could wait forever.
+
+CodeRabbit tried 55 expired profiles in SQLite. I asked Codex to turn the review into regression tests. For [the cleanup test](https://github.com/fortemate/dicechess-blitz/blob/cef73dcbae8f09fff8a9025e3d572c5933cbeb0a/worker-tests/daily.test.mjs#L130-L150) we used **105** expired profiles in a local D1 database. The oldest 50 had games attached. That left 55 we could safely delete.
+
+How many of those 55 should still be there after one visit?
+
+Five. The first run left all 55. Codex [moved the check for attached games](https://github.com/fortemate/dicechess-blitz/commit/cef73dcbae8f09fff8a9025e3d572c5933cbeb0a) inside the query that picks the candidates, before `LIMIT 50`. Now the first visit left five and the second cleared them. All 50 games survived.
+
+Then I tried to fool this test too. In a throwaway copy I removed `LIMIT 50` altogether.
+
+| Expired profiles | Safe to delete | Expected left after one visit | Actually left | Test |
+| ---: | ---: | ---: | ---: | :--- |
+| 55 | 5 | 0 | 0 | Passed |
+| 105 | 55 | 5 | 0 | Failed |
+
+Those five survivors tell me whether the server knows when to stop.
+
+[CodeRabbit's second question](https://github.com/fortemate/dicechess-blitz/pull/34#discussion_r4986693253) was about the minute I spend playing. What if a new server version changes how it replays my moves halfway through my round? The new server reported `started` while refusing to resume the game. [The test](https://github.com/fortemate/dicechess-blitz/blob/cef73dcbae8f09fff8a9025e3d572c5933cbeb0a/worker-tests/daily.test.mjs#L111-L128) now expects `unavailable`. Then it lets the original server finish the round and asks the new one again. This time I want my score. Reading a verified result requires no replay.
+
 ## What a diagram can tell me
 
 My fourth assistant, PR Lens, [drew the architecture and data flow for Booth Mode](https://github.com/fortemate/dicechess-blitz/pull/8#issuecomment-7819676806). I had a very specific question for that diagram. With a game running on one screen and a countdown visible on another, how many clocks are ticking?
