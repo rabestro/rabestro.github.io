@@ -188,6 +188,45 @@ Those five survivors tell me whether the server knows when to stop.
 
 [CodeRabbit's second question](https://github.com/fortemate/dicechess-blitz/pull/34#discussion_r4986693253) was about the minute I spend playing. What if a new server version changes how it replays my moves halfway through my round? The new server reported `started` while refusing to resume the game. [The test](https://github.com/fortemate/dicechess-blitz/blob/cef73dcbae8f09fff8a9025e3d572c5933cbeb0a/worker-tests/daily.test.mjs#L111-L128) now expects `unavailable`. Then it lets the original server finish the round and asks the new one again. This time I want my score. Reading a verified result requires no replay.
 
+## Whose three points are these?
+
+All 158 tests had passed on [the revision CodeRabbit reviewed](https://github.com/fortemate/dicechess-blitz/commit/c591af05b4c9e58a40d57f13edd10fe0e5480a99). CodeRabbit came back with three comments, all marked *Minor*.
+
+I could see [one of them](https://github.com/fortemate/dicechess-blitz/pull/36#discussion_r4986916910) on a phone. We had put the words “Daily leaderboard” on a button meant for an icon. The text measured about 91 pixels across. The button was 38 pixels wide. The browser test had happily clicked it.
+
+[Another](https://github.com/fortemate/dicechess-blitz/pull/36#discussion_r4986916914) took two midnights. Leave Monday’s result open until Wednesday and the server would reject the request for Monday’s leaderboard. “Try again” would ask for Monday again.
+
+For [the third one](https://github.com/fortemate/dicechess-blitz/pull/36#discussion_r4986916917), I needed two tabs and a first-time visitor.
+
+Blitz lets you play without signing up. The server gives your browser a token so you can come back and post your score later. Two tabs share the same browser storage. What if both ask for a profile before either has received one?
+
+```mermaid
+sequenceDiagram
+    participant P as Play tab
+    participant S as Server
+    participant D as Daily tab
+    participant B as Browser storage
+    P->>S: Start a round without a token
+    D->>S: Check Daily without a token
+    S-->>D: Profile A
+    D->>B: Save A
+    S-->>P: Profile B
+    P->>B: Replace A with B
+    D->>B: Which profile owns my score?
+    B-->>D: B
+    D->>S: Look up my score as B
+```
+
+Codex [wrote a Playwright test](https://github.com/fortemate/dicechess-blitz/blob/beac900941e6119df77622d542c3ef0a650ce96d/e2e/daily.spec.ts#L324-L372) that held back the Play response until the Daily tab displayed a three-point result for A. The mock server deliberately returned the same three points whichever token it received. I wanted the test to get all the way to the Post button.
+
+On the first run, the player appeared on the leaderboard with three points. The test failed.
+
+Both requests, the one to read the private score and the one to publish it, carried B’s token. The real server would have withheld A’s score at the first request. A test that checked only the points on the screen would have passed.
+
+[The fix](https://github.com/fortemate/dicechess-blitz/commit/beac900941e6119df77622d542c3ef0a650ce96d) gives Play one chance to start again with A’s token, within the original 800 milliseconds. If time runs out, the round runs locally. Now both requests carry A’s token.
+
+The most useful thing CodeRabbit supplied here was an order of events. I could make the second request finish first, every time.
+
 ## What a diagram can tell me
 
 My fourth assistant, PR Lens, [drew the architecture and data flow for Booth Mode](https://github.com/fortemate/dicechess-blitz/pull/8#issuecomment-7819676806). I had a very specific question for that diagram. With a game running on one screen and a countdown visible on another, how many clocks are ticking?
