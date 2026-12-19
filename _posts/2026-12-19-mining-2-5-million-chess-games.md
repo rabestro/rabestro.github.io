@@ -9,17 +9,21 @@ description: "Among 64,994 three-move puzzles for White, just 96 used three diff
 
 “If you can take the king, take the king.”
 
-That was one of the first pieces of advice I got when I started playing Dice Chess. Capturing the king ends the game immediately. After several years of playing, I still occasionally finish a turn and realise I could have won.
+That was one of the first pieces of advice I got when I started playing Dice Chess. Capture your opponent’s king and you win on the spot.
 
-Sometimes I see the win perfectly clearly. Unfortunately, it’s my opponent’s turn.
+After several years of playing, I know when I’m most likely to miss a win. I’ve got seconds left on the clock and my king is under heavy attack. Before the dice have even landed, I’m already thinking about defence.
 
-In Dice Chess, each of the three dice shows a piece you can move once. My opponent rolls two knights and a pawn. The same knight can move twice, and I can see exactly how it gets to my king. Then they push the pawn.
+*Can I block that rook? Where can my king go?*
 
-*They missed it. I’m still in this.*
+In Dice Chess, you roll three dice. Each die gives you one move with the type of piece it shows. I work out how to use my roll to get my king to safety. Then, just as I finish my turn, I look at the other king.
 
-Two jumps later, it’s over.
+*I could have taken it.*
 
-I wanted to practise spotting those wins while the clock was ticking. In [Dice Chess Blitz](https://blitz.fortemate.com/), you get 60 seconds to capture as many kings as you can. Every position is winnable on the dice in front of you. That gives you one advantage you never have in a real game. You know there’s a win to look for.
+I’ve seen even top players miss a win this way. When I’m the one attacking and my opponent is down to a few seconds, I sometimes see the danger to my own king the moment their dice land. They spend the turn saving theirs. I breathe again.
+
+I wanted to practise asking one question before spending a die on defence. *Can I take their king right now?*
+
+That’s how we came up with [Dice Chess Blitz](https://blitz.fortemate.com/). You have 60 seconds to capture as many kings as you can. Each new position comes with a fresh roll, but the clock keeps ticking. In Blitz, at least, you know there’s a win to look for.
 
 ## How many puzzles fit in a minute?
 
@@ -33,13 +37,13 @@ I wanted to bring that probability down and give players a chance to see a three
 
 ## Why the shortest win matters
 
-You get to choose the order of your dice. You can legally push that pawn before taking my king. Among the players I know, though, it’s good manners to take the king as soon as you can. That extra move gives the other player a moment of false hope.
-
-We turned that bit of etiquette into a scoring rule. The shortest capture earns three points, even when it takes all three dice. Each unnecessary move costs one point. If you run out of legal moves without a capture, you get zero and the next puzzle appears.
-
-Here’s a position from a real game in our catalogue. White rolls two knights and a pawn. The black king is on b4.
+Here’s a position from a real game in our catalogue. White rolls two knights and a pawn. The two knight dice let White move the same knight twice, from f4 to d3 and then straight to the black king on b4.
 
 ![White rolls two knights and a pawn. The knight jumps from f4 to d3 and captures the black king on b4.](/assets/img/blitz-knight-route.svg){: width="486" height="550" }
+
+White can use the dice in any order. If I’m playing Black and White pushes the pawn first, I get a moment of hope. *They’ve missed it.* Two jumps later, it’s over.
+
+Among the players I know, it’s good manners to take the king as soon as you can. We turned that bit of etiquette into a scoring rule. The shortest capture earns three points, even when it takes all three dice. Each unnecessary move costs one point. If you run out of legal moves without a capture, you get zero and the next puzzle appears.
 
 | White’s moves | Points |
 | --- | ---: |
@@ -144,6 +148,6 @@ This model assumes independent rounds and uniform draws without replacement with
 
 With the new catalogue and opening, the chance of a repeat fell from **58.1% to 7.6%**. I can now play a second minute with a good chance of seeing ten fresh boards.
 
-What I really want to know is what happens the next time my opponent rolls two knights and a pawn. Will I spot the danger any sooner? To find out whether the practice transfers, we’ll need to test players on unfamiliar boards of comparable difficulty.
+The test I care about comes the next time my king is under attack and I’ve got seconds left on the clock. Will I look at the other king before I move? To find out whether the practice transfers, we’ll need to test players on unfamiliar boards of comparable difficulty, including positions where there’s no win to find.
 
 For now, [try a minute of Dice Chess Blitz](https://blitz.fortemate.com/). If you get to puzzle eight, you know exactly how many dice you’ll need.
