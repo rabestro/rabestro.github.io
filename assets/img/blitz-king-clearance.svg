@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title desc" width="608" height="688" viewBox="0 0 608 688">
+<title id="title">Can White clear the d-file?</title>
+<desc id="desc">White rolls king, pawn and queen. The queen on d1 faces the black king on d7, with her own king on d2 and pawn on d4 in the way.</desc>
+<!-- Pieces from Fortemate Dice Chess Blitz v0.1.0, src/art.ts, AGPL-3.0-only. Position: 1nbq1bnr/1ppkpppp/4r3/p3p3/3P4/2N5/PPPK1PPP/1RBQ1BNR w - - 0 1 KPQ -->
+<defs>
+<pattern id="grid" width="128" height="128" x="48" y="106" patternUnits="userSpaceOnUse"><rect width="128" height="128" fill="#fffbf1"/><path d="M64 0h64v64H64zM0 64h64v64H0z" fill="#a38bf4"/></pattern>
+<clipPath id="board"><rect x="48" y="106" width="512" height="512" rx="10"/></clipPath>
+<g id="piece-blackn">
+ <g stroke="#14112a" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#30294f">
+ <path d="M17 51Q18 40 30 33L23 34L17 39Q10 38 11 31L20 19L19 12L27 14L33 8L34 14Q55 18 49 51Z"/><path stroke="#9387c4" d="M30 33Q35 31 36 27M23 23L25 22M16 33L17 32"/><path fill="none" stroke="#635a93" stroke-width="3" d="M37 20Q44 24 44 32"/>
+ <path d="M16 50Q16 48 20 48H44Q48 48 48 50L51 55Q52 58 48 58H16Q12 58 13 55Z"/>
+ <path d="M17 54H47" stroke="#635a93" stroke-width="3"/>
+ </g></g>
+<g id="piece-blackb">
+ <g stroke="#14112a" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#30294f">
+ <path d="M17 51Q26 43 24 37Q8 26 31 11Q54 26 40 37Q37 43 47 51Z"/><path stroke="#9387c4" d="M22 37H42M38 17L31 26"/><circle cx="31" cy="10" r="4"/><path fill="none" stroke="#635a93" stroke-width="3" d="M25 24L24 28"/>
+ <path d="M16 50Q16 48 20 48H44Q48 48 48 50L51 55Q52 58 48 58H16Q12 58 13 55Z"/>
+ <path d="M17 54H47" stroke="#635a93" stroke-width="3"/>
+ </g></g>
+<g id="piece-blackq">
+ <g stroke="#14112a" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#30294f">
+ <path d="M17 51L21 40L12 17L25 28L32 10L39 28L52 17L43 40L47 51Z"/><circle cx="12" cy="16" r="4"/><circle cx="52" cy="16" r="4"/><circle cx="32" cy="10" r="4"/><path d="M20 39Q32 35 44 39M20 44Q32 40 44 44"/><path fill="none" stroke="#635a93" stroke-width="3" d="M30 31L32 26"/>
+ <path d="M16 50Q16 48 20 48H44Q48 48 48 50L51 55Q52 58 48 58H16Q12 58 13 55Z"/>
+ <path d="M17 54H47" stroke="#635a93" stroke-width="3"/>
+ </g></g>
+<g id="piece-blackr">
+ <g stroke="#14112a" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#30294f">
+ <path d="M17 51Q23 39 21 25L15 21V10H23V16H28V10H36V16H41V10H49V21L43 25Q41 39 47 51Z"/><path stroke="#9387c4" d="M21 25H43M20 29H44"/><path fill="none" stroke="#635a93" stroke-width="3" d="M27 33L26 42"/>
+ <path d="M16 50Q16 48 20 48H44Q48 48 48 50L51 55Q52 58 48 58H16Q12 58 13 55Z"/>
+ <path d="M17 54H47" stroke="#635a93" stroke-width="3"/>
+ </g></g>
+<g id="piece-blackp">
+ <g stroke="#14112a" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#30294f">
+ <path d="M20 50Q26 43 26 35C15 29 19 13 32 13S49 29 38 35Q38 43 44 50Z"/><path stroke="#9387c4" d="M23 34Q32 37 41 34"/><path fill="none" stroke="#635a93" stroke-width="3" d="M25 24Q26 19 31 19"/>
+ <path d="M16 50Q16 48 20 48H44Q48 48 48 50L51 55Q52 58 48 58H16Q12 58 13 55Z"/>
+ <path d="M17 54H47" stroke="#635a93" stroke-width="3"/>
+ </g></g>
+<g id="piece-blackk">
+ <g stroke="#14112a" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#30294f">
+ <path d="M32 6V21M26 11H38" stroke-width="4"/><path d="M18 50L21 40Q8 27 16 21Q22 16 32 23Q42 16 48 21Q56 27 43 40L46 50Z"/><path d="M32 23V32M20 40Q32 36 44 40M20 45Q32 41 44 45"/><path fill="none" stroke="#635a93" stroke-width="3" d="M19 26Q19 29 22 32"/>
+ <path d="M16 50Q16 48 20 48H44Q48 48 48 50L51 55Q52 58 48 58H16Q12 58 13 55Z"/>
+ <path d="M17 54H47" stroke="#635a93" stroke-width="3"/>
+ </g></g>
+<g id="piece-whitep">
+ <g stroke="#211c40" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa">
+ <path d="M20 50Q26 43 26 35C15 29 19 13 32 13S49 29 38 35Q38 43 44 50Z"/><path  d="M23 34Q32 37 41 34"/><path fill="none" stroke="#c7c1ed" stroke-width="3" d="M25 24Q26 19 31 19"/>
+ <path d="M16 50Q16 48 20 48H44Q48 48 48 50L51 55Q52 58 48 58H16Q12 58 13 55Z"/>
+ <path d="M17 54H47" stroke="#c7c1ed" stroke-width="3"/>
+ </g></g>
+<g id="piece-whiten">
+ <g stroke="#211c40" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa">
+ <path d="M17 51Q18 40 30 33L23 34L17 39Q10 38 11 31L20 19L19 12L27 14L33 8L34 14Q55 18 49 51Z"/><path  d="M30 33Q35 31 36 27M23 23L25 22M16 33L17 32"/><path fill="none" stroke="#c7c1ed" stroke-width="3" d="M37 20Q44 24 44 32"/>
+ <path d="M16 50Q16 48 20 48H44Q48 48 48 50L51 55Q52 58 48 58H16Q12 58 13 55Z"/>
+ <path d="M17 54H47" stroke="#c7c1ed" stroke-width="3"/>
+ </g></g>
+<g id="piece-whitek">
+ <g stroke="#211c40" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa">
+ <path d="M32 6V21M26 11H38" stroke-width="4"/><path d="M18 50L21 40Q8 27 16 21Q22 16 32 23Q42 16 48 21Q56 27 43 40L46 50Z"/><path d="M32 23V32M20 40Q32 36 44 40M20 45Q32 41 44 45"/><path fill="none" stroke="#c7c1ed" stroke-width="3" d="M19 26Q19 29 22 32"/>
+ <path d="M16 50Q16 48 20 48H44Q48 48 48 50L51 55Q52 58 48 58H16Q12 58 13 55Z"/>
+ <path d="M17 54H47" stroke="#c7c1ed" stroke-width="3"/>
+ </g></g>
+<g id="piece-whiter">
+ <g stroke="#211c40" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa">
+ <path d="M17 51Q23 39 21 25L15 21V10H23V16H28V10H36V16H41V10H49V21L43 25Q41 39 47 51Z"/><path  d="M21 25H43M20 29H44"/><path fill="none" stroke="#c7c1ed" stroke-width="3" d="M27 33L26 42"/>
+ <path d="M16 50Q16 48 20 48H44Q48 48 48 50L51 55Q52 58 48 58H16Q12 58 13 55Z"/>
+ <path d="M17 54H47" stroke="#c7c1ed" stroke-width="3"/>
+ </g></g>
+<g id="piece-whiteb">
+ <g stroke="#211c40" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa">
+ <path d="M17 51Q26 43 24 37Q8 26 31 11Q54 26 40 37Q37 43 47 51Z"/><path  d="M22 37H42M38 17L31 26"/><circle cx="31" cy="10" r="4"/><path fill="none" stroke="#c7c1ed" stroke-width="3" d="M25 24L24 28"/>
+ <path d="M16 50Q16 48 20 48H44Q48 48 48 50L51 55Q52 58 48 58H16Q12 58 13 55Z"/>
+ <path d="M17 54H47" stroke="#c7c1ed" stroke-width="3"/>
+ </g></g>
+<g id="piece-whiteq">
+ <g stroke="#211c40" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="#fffefa">
+ <path d="M17 51L21 40L12 17L25 28L32 10L39 28L52 17L43 40L47 51Z"/><circle cx="12" cy="16" r="4"/><circle cx="52" cy="16" r="4"/><circle cx="32" cy="10" r="4"/><path d="M20 39Q32 35 44 39M20 44Q32 40 44 44"/><path fill="none" stroke="#c7c1ed" stroke-width="3" d="M30 31L32 26"/>
+ <path d="M16 50Q16 48 20 48H44Q48 48 48 50L51 55Q52 58 48 58H16Q12 58 13 55Z"/>
+ <path d="M17 54H47" stroke="#c7c1ed" stroke-width="3"/>
+ </g></g>
+</defs>
+<rect width="608" height="688" rx="26" fill="#eeeaff"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="bold" fill="#221e42">
+<text x="44" y="62" font-size="24" letter-spacing="1.5">WHITE TO MOVE</text>
+<rect x="43" y="101" width="522" height="530" rx="16" fill="#221e42"/>
+<g clip-path="url(#board)"><rect x="48" y="106" width="512" height="512" fill="url(#grid)"/>
+<rect x="240" y="170" width="64" height="64" fill="#ffdb48"/>
+</g>
+<use xlink:href="#piece-blackn" transform="translate(112 106) scale(1)"/>
+<use xlink:href="#piece-blackb" transform="translate(176 106) scale(1)"/>
+<use xlink:href="#piece-blackq" transform="translate(240 106) scale(1)"/>
+<use xlink:href="#piece-blackb" transform="translate(368 106) scale(1)"/>
+<use xlink:href="#piece-blackn" transform="translate(432 106) scale(1)"/>
+<use xlink:href="#piece-blackr" transform="translate(496 106) scale(1)"/>
+<use xlink:href="#piece-blackp" transform="translate(112 170) scale(1)"/>
+<use xlink:href="#piece-blackp" transform="translate(176 170) scale(1)"/>
+<use xlink:href="#piece-blackk" transform="translate(240 170) scale(1)"/>
+<use xlink:href="#piece-blackp" transform="translate(304 170) scale(1)"/>
+<use xlink:href="#piece-blackp" transform="translate(368 170) scale(1)"/>
+<use xlink:href="#piece-blackp" transform="translate(432 170) scale(1)"/>
+<use xlink:href="#piece-blackp" transform="translate(496 170) scale(1)"/>
+<use xlink:href="#piece-blackr" transform="translate(304 234) scale(1)"/>
+<use xlink:href="#piece-blackp" transform="translate(48 298) scale(1)"/>
+<use xlink:href="#piece-blackp" transform="translate(304 298) scale(1)"/>
+<use xlink:href="#piece-whitep" transform="translate(240 362) scale(1)"/>
+<use xlink:href="#piece-whiten" transform="translate(176 426) scale(1)"/>
+<use xlink:href="#piece-whitep" transform="translate(48 490) scale(1)"/>
+<use xlink:href="#piece-whitep" transform="translate(112 490) scale(1)"/>
+<use xlink:href="#piece-whitep" transform="translate(176 490) scale(1)"/>
+<use xlink:href="#piece-whitek" transform="translate(240 490) scale(1)"/>
+<use xlink:href="#piece-whitep" transform="translate(368 490) scale(1)"/>
+<use xlink:href="#piece-whitep" transform="translate(432 490) scale(1)"/>
+<use xlink:href="#piece-whitep" transform="translate(496 490) scale(1)"/>
+<use xlink:href="#piece-whiter" transform="translate(112 554) scale(1)"/>
+<use xlink:href="#piece-whiteb" transform="translate(176 554) scale(1)"/>
+<use xlink:href="#piece-whiteq" transform="translate(240 554) scale(1)"/>
+<use xlink:href="#piece-whiteb" transform="translate(368 554) scale(1)"/>
+<use xlink:href="#piece-whiten" transform="translate(432 554) scale(1)"/>
+<use xlink:href="#piece-whiter" transform="translate(496 554) scale(1)"/>
+<text x="80" y="660" text-anchor="middle" font-size="21">a</text><text x="23" y="145" text-anchor="middle" font-size="20">8</text>
+<text x="144" y="660" text-anchor="middle" font-size="21">b</text><text x="23" y="209" text-anchor="middle" font-size="20">7</text>
+<text x="208" y="660" text-anchor="middle" font-size="21">c</text><text x="23" y="273" text-anchor="middle" font-size="20">6</text>
+<text x="272" y="660" text-anchor="middle" font-size="21">d</text><text x="23" y="337" text-anchor="middle" font-size="20">5</text>
+<text x="336" y="660" text-anchor="middle" font-size="21">e</text><text x="23" y="401" text-anchor="middle" font-size="20">4</text>
+<text x="400" y="660" text-anchor="middle" font-size="21">f</text><text x="23" y="465" text-anchor="middle" font-size="20">3</text>
+<text x="464" y="660" text-anchor="middle" font-size="21">g</text><text x="23" y="529" text-anchor="middle" font-size="20">2</text>
+<text x="528" y="660" text-anchor="middle" font-size="21">h</text><text x="23" y="593" text-anchor="middle" font-size="20">1</text>
+<rect x="365" y="24" width="54" height="56" rx="10" fill="#221e42"/><rect x="365" y="21" width="54" height="54" rx="10" stroke="#221e42" stroke-width="3" fill="#ffdb48"/>
+<use xlink:href="#piece-whitek" transform="translate(368 24) scale(0.75)"/>
+<rect x="435" y="24" width="54" height="56" rx="10" fill="#221e42"/><rect x="435" y="21" width="54" height="54" rx="10" stroke="#221e42" stroke-width="3" fill="#ffdb48"/>
+<use xlink:href="#piece-whitep" transform="translate(438 24) scale(0.75)"/>
+<rect x="505" y="24" width="54" height="56" rx="10" fill="#221e42"/><rect x="505" y="21" width="54" height="54" rx="10" stroke="#221e42" stroke-width="3" fill="#ffdb48"/>
+<use xlink:href="#piece-whiteq" transform="translate(508 24) scale(0.75)"/>
+</g></svg>
