@@ -1,9 +1,11 @@
 ---
 layout: post
 title: "One Developer, Four AI Assistants, and a 60-Second Chess Game"
+date: 2026-12-19 22:43:00 +0200
 categories: [Dice Chess, Development]
 tags: [dice-chess, gamedev, testing, jetbrains, junie, typescript, code-review]
 mermaid: true
+published: true
 description: "A test that checked 365 days of puzzles missed a bug. Another caught it in four moves. I put the bug there myself."
 ---
 
